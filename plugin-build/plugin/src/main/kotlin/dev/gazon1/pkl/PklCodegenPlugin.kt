@@ -122,16 +122,6 @@ class PklCodegenPlugin
                     task.bundle.set(bundle.flatMap(PklBundleTask::bundle))
                     task.outputDir.set(spec.outputDir)
                 }
-            project.tasks.register("evaluate$name") { task ->
-                task.group = "build"
-                task.description = "Produces the evaluated JSON of the $name Pkl configuration."
-                task.dependsOn(publish)
-            }
-            project.tasks.register("generate${name}Values") { task ->
-                task.group = "build"
-                task.description = "Produces the Kotlin values of the $name Pkl configuration."
-                task.dependsOn(publish)
-            }
             spec.onFixturesDeclared = { fixtures ->
                 project.tasks.register("check${name}Policy", PklPolicyCheckTask::class.java) { task ->
                     task.group = "verification"

@@ -1,6 +1,5 @@
 package dev.gazon1.pkl
 
-import kotlinx.serialization.Serializable
 import org.gradle.api.Action
 import org.gradle.api.Named
 import org.gradle.api.file.DirectoryProperty
@@ -51,15 +50,7 @@ abstract class PklPolicyFixtures {
     }
 }
 
-@Serializable
+/** An approved host environment variable with an optional key in the configured properties file. */
 data class PklEnvironmentVariable(
-    val classification: PklValueClassification,
     val propertyKey: String? = null,
 ) : java.io.Serializable
-
-@Serializable
-enum class PklValueClassification {
-    PUBLIC_IDENTIFIER,
-    PUBLISHABLE_CLIENT_CONFIG,
-    SECRET,
-}

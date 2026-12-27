@@ -1,0 +1,4 @@
+module smoke.AppConfig
+
+id: String = read("env:PKL_JITPACK_CONSUMER_ID")
+message: String = "Hello from Pkl"

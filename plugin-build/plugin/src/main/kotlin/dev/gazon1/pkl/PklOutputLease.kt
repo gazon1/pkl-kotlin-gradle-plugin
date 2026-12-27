@@ -109,16 +109,18 @@ internal abstract class PklOutputGuard : DefaultTask() {
 
     @TaskAction
     fun acquire() {
-        if (targets.get().isEmpty()) return
+        val configurations = targets.get().keys
+        if (configurations.isEmpty()) return
         val project = projectDir.get().asFile.canonicalFile
         lease.get().acquire(project)
-        check(availableSourceSets.get().isNotEmpty()) {
-            "Pkl code generation in ${project.name} requires the org.jetbrains.kotlin.multiplatform plugin."
-        }
         val available = availableSourceSets.get()
+        check(available.isNotEmpty()) {
+            "Pkl generation for ${configurations.sorted()} in ${project.name} requires the org.jetbrains.kotlin.multiplatform plugin."
+        }
         selectedSourceSets.get().forEach { (name, sourceSets) ->
             require(sourceSets.isNotEmpty() && available.containsAll(sourceSets)) {
-                "Pkl configuration '$name' must select existing Kotlin source sets. Available: ${available.sorted().joinToString()}."
+                "Pkl configuration '$name' must select at least one existing Kotlin source set. " +
+                    "Selected: ${sourceSets.sorted()}. Available: ${available.sorted()}."
             }
         }
         validateTargets(project)

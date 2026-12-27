@@ -30,7 +30,6 @@ internal class TestProject(
             "build.gradle.kts",
             """
             import dev.gazon1.pkl.PklEnvironmentVariable
-            import dev.gazon1.pkl.PklValueClassification.PUBLIC_IDENTIFIER
 
             plugins {
                 ${ids.joinToString("\n    ") { "id(\"$it\")" }}
@@ -52,7 +51,7 @@ internal class TestProject(
                     register("AppConfig") {
                         modules.set(layout.projectDirectory.dir("config"))
                         sourceSets.add("commonMain")
-                        environment.put("FIXTURE_ID", PklEnvironmentVariable(PUBLIC_IDENTIFIER, "fixture.id"))
+                        environment.put("FIXTURE_ID", PklEnvironmentVariable(propertyKey = "fixture.id"))
                         propertiesFile.set(layout.projectDirectory.file("sandbox.properties"))
                     }
                 }

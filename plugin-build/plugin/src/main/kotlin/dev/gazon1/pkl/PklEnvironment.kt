@@ -38,9 +38,6 @@ internal fun effectiveEnvironment(
             require(upperName !in reservedNames && reservedPrefixes.none(upperName::startsWith)) {
                 "The Pkl environment name '$name' is reserved by the runtime."
             }
-            require(variable.classification != PklValueClassification.SECRET) {
-                "The Pkl environment variable '$name' is classified as a secret."
-            }
             require(variable.propertyKey?.isNotBlank() != false) {
                 "The Pkl environment variable '$name' has a blank property key."
             }

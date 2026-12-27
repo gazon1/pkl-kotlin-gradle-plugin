@@ -48,7 +48,7 @@ class PklProcessTest {
         project.append(
             """
             pklCodegens.named("AppConfig") {
-                environment.put("JAVA_TOOL_OPTIONS", PklEnvironmentVariable(PUBLIC_IDENTIFIER))
+                environment.put("JAVA_TOOL_OPTIONS", PklEnvironmentVariable())
             }
             """,
         )

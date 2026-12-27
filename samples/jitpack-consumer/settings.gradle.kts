@@ -8,6 +8,7 @@ pluginManagement {
                 includeModule("com.github.gazon1", "pkl-kotlin-gradle-plugin")
             }
         }
+        google()
         gradlePluginPortal()
         mavenCentral()
     }
@@ -21,6 +22,7 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        google()
         mavenCentral()
     }
 }

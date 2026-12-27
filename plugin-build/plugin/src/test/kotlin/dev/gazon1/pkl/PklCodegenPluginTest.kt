@@ -17,9 +17,9 @@ class PklCodegenPluginTest {
     lateinit var dir: File
 
     @Test
-    fun `the existing generation entry points publish the complete bundle`() {
+    fun `generate is the single entry point for publishing the complete bundle`() {
         val project = TestProject(dir)
-        val result = project.build("generateAppConfig", "evaluateAppConfig", "generateAppConfigValues")
+        val result = project.build("generateAppConfig")
         assertEquals(SUCCESS, result.task(":generateAppConfig")?.outcome)
         assertEquals(SUCCESS, result.task(":buildAppConfigPklBundle")?.outcome)
         assertEquals(4, project.files().size)
@@ -31,6 +31,10 @@ class PklCodegenPluginTest {
         assertContains(project.values.readText(), "public val config: AppConfig")
         assertFalse(project.output.resolve("types/resources").exists())
         assertEquals(UP_TO_DATE, project.build("generateAppConfig").task(":generateAppConfig")?.outcome)
+        val tasks = project.build("tasks", "--all").output
+        assertContains(tasks, "generateAppConfig")
+        assertFalse("evaluateAppConfig" in tasks)
+        assertFalse("generateAppConfigValues" in tasks)
     }
 
     @Test
@@ -49,7 +53,78 @@ class PklCodegenPluginTest {
         val project = TestProject(dir, kmp = false)
         val result = project.runner("generateAppConfig").buildAndFail()
         assertContains(result.output, "requires the org.jetbrains.kotlin.multiplatform plugin")
+        assertContains(result.output, "Pkl generation for [AppConfig]")
+        assertFalse(result.tasks.any { it.path == ":buildAppConfigPklBundle" })
         assertFalse(project.output.exists())
+    }
+
+    @Test
+    fun `invalid source sets fail before generation and preserve the previous publication`() {
+        val project = TestProject(dir)
+        project.build("generateAppConfig")
+        val published = project.files()
+
+        for ((selection, diagnostic) in listOf("emptySet()" to "[]", """setOf("missingMain")""" to "[missingMain]")) {
+            project.append("""pklCodegens.named("AppConfig") { sourceSets.set($selection) }""")
+            val result = project.runner("generateAppConfig", "--configuration-cache").buildAndFail()
+            assertContains(result.output, "Pkl configuration 'AppConfig'")
+            assertContains(result.output, "Selected: $diagnostic")
+            assertContains(result.output, "Available: [commonMain")
+            assertFalse(result.tasks.any { it.path == ":buildAppConfigPklBundle" })
+            assertEquals(published, project.files())
+        }
+    }
+
+    @Test
+    fun `a custom root module and class compile and run under a different configuration name`() {
+        TestProject.compilerReady
+        val project = TestProject(dir)
+        project.append(
+            """
+            pklCodegens.named("AppConfig") {
+                modules.set(layout.projectDirectory.dir("config/app"))
+                rootModule.set("application.pkl")
+                rootClass.set("ApplicationSettings")
+            }
+            """,
+        )
+        project.write(
+            "config/app/application.pkl",
+            """
+            module example.config.ApplicationSettings
+            label: String = "custom-root"
+            """.trimIndent(),
+        )
+        project.write(
+            "src/commonMain/kotlin/Settings.kt",
+            """
+            import example.config.ApplicationSettings
+            import example.config.ApplicationSettingsValues
+
+            fun settings(): ApplicationSettings = ApplicationSettingsValues.config
+            """.trimIndent(),
+        )
+        project.runtimeProbe(
+            """
+            fun main() {
+                check(settings().label == "custom-root")
+                println("custom-root-ok")
+            }
+            """,
+        )
+
+        val result = project.build("runGenerated")
+        assertEquals(SUCCESS, result.task(":generateAppConfig")?.outcome)
+        assertContains(result.output, "custom-root-ok")
+        assertEquals(
+            setOf(
+                "application.json",
+                "types/kotlin/example/config/ApplicationSettings.kt",
+                "values/example/config/ApplicationSettingsValues.kt",
+            ),
+            project.files().keys,
+        )
+        assertContains(project.output.resolve("application.json").readText(), "\"custom-root\"")
     }
 
     @Test
@@ -204,7 +279,7 @@ class PklCodegenPluginTest {
         project.append(
             """
             pklCodegens.named("AppConfig") {
-                environment.put("ANOTHER_PUBLIC_ID", PklEnvironmentVariable(PUBLIC_IDENTIFIER))
+                environment.put("ANOTHER_PUBLIC_ID", PklEnvironmentVariable())
             }
             """,
         )
@@ -254,6 +329,10 @@ class PklCodegenPluginTest {
         project.fixtures()
         val result = project.build("checkAppConfigPolicy", "--configuration-cache")
         assertEquals(SUCCESS, result.task(":checkAppConfigPolicy")?.outcome)
+        assertFalse(project.output.exists())
+        val generation = project.build("generateAppConfig", "--configuration-cache")
+        assertEquals(SUCCESS, generation.task(":generateAppConfig")?.outcome)
+        assertFalse(generation.tasks.any { it.path == ":checkAppConfigPolicy" })
     }
 
     @Test

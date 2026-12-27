@@ -42,16 +42,32 @@ plugins {
 
 The build log is at
 `https://jitpack.io/com/github/gazon1/pkl-kotlin-gradle-plugin/<version>/build.log`.
-Verify with `scripts/test-jitpack-consumer.sh <immutable-tag-or-full-commit-sha>`.
-The script uses a fresh Gradle home and compiles a standalone KMP consumer with
-the JitPack repository as the exclusive source for the plugin implementation.
 
-## First release procedure
+## Verify the Android and JVM consumer
+
+Use JDK 21 and an Android SDK with `platforms;android-36` and `build-tools;36.0.0`
+installed. The fixture uses Android Gradle Plugin 9.5.3. Set `JAVA_HOME` to the
+JDK directory and `ANDROID_HOME` to the SDK directory.
+
+```sh
+./scripts/test-jitpack-consumer.sh <immutable-tag-or-full-commit-sha>
+```
+
+The script uses a fresh Gradle home and resolves the plugin exclusively from
+JitPack. It compiles Android first and checks that only the common configuration
+was generated. It then runs a JVM program that uses both configurations and
+checks the `AppConfig` properties-file fallback. It checks
+both runtime classpaths for Pkl dependencies, and verifies Configuration Cache
+reuse and build-cache restore after `clean`. This external check requires the
+Android SDK and network access. The regular CI checks exercise the JVM example
+and TestKit.
+
+## Release procedure
 
 1. Run `./gradlew preMerge` and
    `./gradlew -p plugin-build :plugin:check :plugin:validatePlugins` at the chosen
    revision. Verify JitPack with that immutable commit before tagging.
-2. A maintainer explicitly chooses the first SemVer version and pushes an
+2. A maintainer explicitly chooses the SemVer version and pushes an
    annotated `vMAJOR.MINOR.PATCH` tag for the validated commit. Keep that tag
    immutable. Use SemVer for later versions.
 3. Run `scripts/test-jitpack-consumer.sh <tag>` to request the tag build and verify

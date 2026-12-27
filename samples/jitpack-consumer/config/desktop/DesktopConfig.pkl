@@ -1,0 +1,3 @@
+module smoke.DesktopConfig
+
+title: String = "Desktop"

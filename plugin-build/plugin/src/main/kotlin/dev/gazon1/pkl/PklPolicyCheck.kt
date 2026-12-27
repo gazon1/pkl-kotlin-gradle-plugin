@@ -95,7 +95,7 @@ private class FixtureWorkspace(
             val output = room.resolve("evaluated.json")
             val result =
                 runCatching {
-                    val approved = test.approved.associateWith { PklEnvironmentVariable(PklValueClassification.PUBLIC_IDENTIFIER) }
+                    val approved = test.approved.associateWith { PklEnvironmentVariable() }
                     val values = effectiveEnvironment(approved, test.environment::get)
                     val evaluation = PklEvaluation(root, fixture(test.fixture).name, values)
                     evaluation.check()

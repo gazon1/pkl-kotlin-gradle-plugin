@@ -1,3 +1,0 @@
-module smoke.Greeting
-
-text: String = "Hello from the published plugin"

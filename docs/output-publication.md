@@ -9,8 +9,8 @@ The cacheable `build<Name>PklBundle` task writes a private bundle under
 tracked `generate<Name>` task publishes the whole bundle under `outputDir`
 with same-filesystem renames. The stable layout contains `types/kotlin`,
 `values` and JSON using the root module's relative path and basename.
-`evaluate<Name>` and `generate<Name>Values` are entry points to that publication.
-Kotlin source roots carry the publication task dependency.
+`generate<Name>` is the public entry point. Kotlin source roots carry the
+publication task dependency.
 
 The guard acquires an exclusive OS file lock in the project directory before
 bundle generation, cache restoration, or compilation consumes generated sources.

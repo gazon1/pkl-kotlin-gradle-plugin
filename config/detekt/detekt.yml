@@ -1,0 +1,403 @@
+---
+config:
+  validation: true
+comments:
+  AbsentOrWrongFileLicense:
+    licenseTemplate: ''
+  DocumentationOverPrivateFunction:
+    active: false
+  DocumentationOverPrivateProperty:
+    active: false
+  OutdatedDocumentation:
+    exhaustive: true
+  UndocumentedPublicClass:
+    ignoreDefaultCompanionObject: false
+  UndocumentedPublicProperty:
+    ignoreEnumEntries: false
+complexity:
+  CognitiveComplexMethod:
+    allowedComplexity: 15
+  ComplexCondition:
+    allowedConditions: 4
+  ComplexInterface:
+    allowedDefinitions: 10
+  CyclomaticComplexMethod:
+    allowedComplexity: 15
+    ignoreLocalFunctions: false
+  LargeClass:
+    allowedLines: 600
+  LongMethod:
+    allowedLines: 60
+  LongParameterList:
+    allowedFunctionParameters: 6
+    allowedConstructorParameters: 7
+  MethodOverloading:
+    allowedOverloads: 6
+  NamedArguments:
+    allowedArguments: 3
+    ignoreMethods: []
+  NestedBlockDepth:
+    allowedDepth: 4
+  StringLiteralDuplication:
+    allowedDuplications: 3
+    allowedWithLengthLessThan: 5
+  TooManyFunctions:
+    allowedFunctionsPerFile: 11
+    allowedFunctionsPerClass: 11
+    allowedFunctionsPerInterface: 11
+    allowedFunctionsPerObject: 11
+    allowedFunctionsPerEnum: 11
+    ignoreInternal: false
+    ignoreAnnotatedFunctions: []
+coroutines:
+  CoroutineLaunchedInTestWithoutRunTest:
+    active: false
+  MissingStackTraceRecoverable:
+    active: false
+  SuspendFunInFinallySection:
+    active: false
+  SuspendFunSwallowedCancellation:
+    active: false
+  SuspendFunWithCoroutineScopeReceiver:
+    aliases:
+    - SuspendFunctionOnCoroutineScope
+empty-blocks:
+  EmptyKotlinFile:
+    active: true
+exceptions:
+  ErrorUsageWithThrowable:
+    active: true
+naming:
+  ClassNaming:
+    aliases:
+    - ClassName
+  EnumNaming:
+    aliases:
+    - EnumEntryName
+  FunctionNameMaxLength:
+    active: false
+    aliases:
+    - FunctionMaxNameLength
+    maximumFunctionNameLength: 30
+  FunctionNameMinLength:
+    active: false
+    aliases:
+    - FunctionMinNameLength
+    minimumFunctionNameLength: 3
+  FunctionNaming:
+    aliases:
+    - FunctionName
+  InvalidPackageDeclaration:
+    aliases:
+    - PackageDirectoryMismatch
+  MatchingDeclarationName:
+    multiplatformTargets:
+    - ios
+    - android
+    - js
+    - jvm
+    - native
+    - iosArm64
+    - iosX64
+    - macosX64
+    - mingwX64
+    - linuxX64
+  NonBooleanPropertyPrefixedWithIs:
+    allowSingleTypedGenerics: false
+  ObjectPropertyNaming:
+    aliases:
+    - ObjectPropertyName
+  PackageNaming:
+    aliases:
+    - PackageName
+  VariableNaming:
+    aliases:
+    - PropertyName
+performance:
+  UnnecessaryInitOnArray:
+    active: false
+  UnnecessarySubjectlessWhen:
+    active: false
+  UnnecessaryTypeCasting:
+    active: false
+potential-bugs:
+  CastNullableToNonNullableType:
+    active: false
+    ignorePlatformTypes: true
+  Deprecation:
+    aliases:
+    - DEPRECATION
+  ElseCaseInsteadOfExhaustiveWhen:
+    ignoredSubjectTypes: []
+  EqualsWithHashCodeUseSameFields:
+    active: false
+    allowHashCodeSubset: false
+  IgnoredJavaDefaultMethod:
+    active: false
+  ImplicitUnitReturnType:
+    ignoreAnnotated:
+    - Test
+  MissingSuperCall:
+    active: true
+    mustInvokeSuperAnnotations:
+    - androidx.annotation.CallSuper
+    - javax.annotation.OverridingMethodsMustInvokeSuper
+  PropertyUsedBeforeDeclaration:
+    active: false
+  UnnamedParameterUse:
+    active: false
+    allowAdjacentDifferentTypeParams: true
+    allowSingleParamUse: true
+    ignoreArgumentsMatchingNames: true
+    ignoreFunctionCall: []
+  UnsafeCast:
+    aliases:
+    - UNCHECKED_CAST
+standard-library:
+  active: true
+  AlsoCouldBeApply:
+    active: false
+  ArrayPrimitive:
+    active: true
+  CharArrayToStringCall:
+    active: true
+  CouldBeSequence:
+    active: false
+    allowedOperations: 3
+  DontDowncastCollectionTypes:
+    active: false
+  DoubleMutabilityForCollection:
+    active: true
+    aliases:
+    - DoubleMutability
+    mutableTypes:
+    - kotlin.collections.MutableList
+    - kotlin.collections.MutableMap
+    - kotlin.collections.MutableSet
+    - java.util.ArrayList
+    - java.util.LinkedHashSet
+    - java.util.HashSet
+    - java.util.LinkedHashMap
+    - java.util.HashMap
+  ForEachOnRange:
+    active: true
+    excludes:
+    - "**/test/**"
+    - "**/androidTest/**"
+    - "**/commonTest/**"
+    - "**/jvmTest/**"
+    - "**/androidUnitTest/**"
+    - "**/androidInstrumentedTest/**"
+    - "**/androidHostTest/**"
+    - "**/jsTest/**"
+    - "**/webTest/**"
+    - "**/iosTest/**"
+  IteratorHasNextCallsNextMethod:
+    active: true
+  IteratorNotThrowingNoSuchElementException:
+    active: true
+  MapGetWithNotNullAssertionOperator:
+    active: true
+  MissingUseCall:
+    active: false
+    ignoreClass:
+    - java.io.ByteArrayInputStream
+    - java.io.ByteArrayOutputStream
+  MultilineRawStringIndentation:
+    active: false
+    indentSize: 4
+    trimmingMethods:
+    - trimIndent
+    - trimMargin
+  NestedScopeFunctions:
+    active: false
+    allowedDepth: 1
+    functions:
+    - kotlin.apply
+    - kotlin.run
+    - kotlin.with
+    - kotlin.let
+    - kotlin.also
+  RedundantHigherOrderMapUsage:
+    active: true
+  ReplaceSafeCallChainWithRun:
+    active: false
+  TrimMultilineRawString:
+    active: false
+    trimmingMethods:
+    - trimIndent
+    - trimMargin
+  UnnecessaryAny:
+    active: false
+  UnnecessaryApply:
+    active: true
+  UnnecessaryFilter:
+    active: true
+  UnnecessaryLet:
+    active: false
+  UnnecessaryReversed:
+    active: false
+  UseAnyOrNoneInsteadOfFind:
+    active: true
+  UseCheckNotNull:
+    active: true
+  UseCheckOrError:
+    active: true
+  UseEmptyCounterpart:
+    active: false
+  UseIfEmptyOrIfBlank:
+    active: false
+  UseIsNullOrEmpty:
+    active: true
+  UseLet:
+    active: false
+  UseOrEmpty:
+    active: true
+  UseRequire:
+    active: true
+  UseRequireNotNull:
+    active: true
+  UseSumOfInsteadOfFlatMapSize:
+    active: false
+  UselessCallOnNotNull:
+    active: true
+style:
+  AbstractClassCanBeConcreteClass:
+    active: false
+  AbstractClassCanBeInterface:
+    active: true
+    ignoreSealedClasses: false
+  AvoidDollarLiteralInterpolation:
+    active: false
+  BracesOnIfStatements:
+    active: false
+    singleLine: never
+    multiLine: always
+  BracesOnWhenStatements:
+    active: false
+    singleLine: necessary
+    multiLine: consistent
+  CollapseAnnotationUseSiteTargets:
+    active: false
+  DataClassContainsFunctions:
+    allowOperators: false
+  DoubleNegativeExpression:
+    active: false
+  DoubleNegativeLambda:
+    active: false
+    negativeFunctions:
+    - reason: Use `takeIf` instead.
+      value: takeUnless
+    - reason: Use `all` instead.
+      value: none
+    negativeFunctionNameParts:
+    - not
+    - non
+  ExplicitItLambdaMultipleParameters:
+    active: true
+  ForbiddenAnnotation:
+    active: false
+    annotations:
+    - reason: it is a java annotation. Use `Suppress` instead.
+      value: java.lang.SuppressWarnings
+    - reason: it is a java annotation. Use `kotlin.Deprecated` instead.
+      value: java.lang.Deprecated
+    - reason: it is a java annotation. Use `kotlin.annotation.MustBeDocumented` instead.
+      value: java.lang.annotation.Documented
+    - reason: it is a java annotation. Use `kotlin.annotation.Target` instead.
+      value: java.lang.annotation.Target
+    - reason: it is a java annotation. Use `kotlin.annotation.Retention` instead.
+      value: java.lang.annotation.Retention
+    - reason: it is a java annotation. Use `kotlin.annotation.Repeatable` instead.
+      value: java.lang.annotation.Repeatable
+  ForbiddenComment:
+    comments:
+    - reason: Forbidden FIXME todo marker in comment, please fix the problem.
+      value: 'FIXME:'
+    - reason: Forbidden STOPSHIP todo marker in comment, please address the problem before shipping the code.
+      value: 'STOPSHIP:'
+    - reason: Forbidden TODO todo marker in comment, please do the changes.
+      value: 'TODO:'
+  ForbiddenImport:
+    forbiddenImports: []
+    allowedImports: []
+  ForbiddenNamedParam:
+    active: false
+    methods: []
+  ForbiddenOptIn:
+    active: false
+    markerClasses: []
+  ForbiddenSuperclass:
+    active: false
+    parentClasses: []
+  MayBeConstant:
+    active: true
+  NullableBooleanCheck:
+    onlyConditionals: true
+  OneTopLevelClassOrObjectPerFile:
+    active: false
+  RangeUntilInsteadOfRangeTo:
+    active: false
+  RedundantConstructorKeyword:
+    active: true
+  RedundantExplicitOperatorCall:
+    active: false
+    operators:
+    - not
+    - unaryPlus
+    - unaryMinus
+    - plus
+    - minus
+    - times
+    - div
+    - rem
+  RedundantVisibilityModifier:
+    active: false
+  SpacingAfterPackageAndImports:
+    active: false
+  StringShouldBeRawString:
+    active: true
+    maxEscapedCharacterCount: 2
+    ignoredCharacters: []
+  UnnecessaryBracesAroundTrailingLambda:
+    active: true
+  UnnecessaryChainedSafeCall:
+    active: false
+  UnnecessaryCompanionObjectAccess:
+    active: false
+  UnnecessaryFullyQualifiedName:
+    active: false
+    ignoredFullyQualifiedNames: []
+  UnusedImport:
+    active: true
+    additionalOperatorSet: []
+  UnusedParameter:
+    active: true
+    aliases:
+    - UNUSED_PARAMETER
+    - unused
+    allowedNames: ignored|expected
+  UnusedPrivateClass:
+    aliases:
+    - unused
+  UnusedPrivateFunction:
+    active: true
+    aliases:
+    - unused
+    allowedNames: ''
+  UnusedPrivateProperty:
+    active: true
+    aliases:
+    - unused
+    allowedNames: ignored|expected|serialVersionUID
+  UnusedVariable:
+    active: true
+    aliases:
+    - UNUSED_VARIABLE
+    - unused
+    allowedNames: ignored|_
+  UseIfInsteadOfWhen:
+    ignoreWhenContainingVariableDeclaration: false
+  VarCouldBeVal:
+    aliases:
+    - CanBeVal

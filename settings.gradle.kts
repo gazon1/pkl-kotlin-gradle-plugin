@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("plugin-build")
     repositories {
         gradlePluginPortal()
         mavenCentral()
@@ -8,7 +9,6 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
-        google()
     }
 }
 
@@ -25,7 +25,6 @@ develocity {
     }
 }
 
-rootProject.name = "kotlin-gradle-plugin-template"
+rootProject.name = "pkl-kotlin-gradle-plugin"
 
 include(":example")
-includeBuild("plugin-build")

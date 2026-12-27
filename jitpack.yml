@@ -1,0 +1,4 @@
+jdk:
+  - openjdk21
+install:
+  - ./gradlew -p plugin-build :plugin:validatePlugins :plugin:publishPluginMavenPublicationToMavenLocal "-PreleaseVersion=$VERSION"

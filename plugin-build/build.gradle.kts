@@ -2,15 +2,11 @@ import dev.detekt.gradle.Detekt
 
 plugins {
     alias(libs.plugins.kotlin) apply false
-    alias(libs.plugins.pluginPublish) apply false
     alias(libs.plugins.detekt)
     alias(libs.plugins.ktlint)
-    alias(libs.plugins.versionCheck)
 }
 
 allprojects {
-    group = property("GROUP").toString()
-    version = property("VERSION").toString()
 
     apply {
         plugin(
@@ -39,7 +35,7 @@ allprojects {
     }
 
     detekt {
-        config.setFrom(rootProject.files("../config/detekt/detekt.yml"))
+        config.setFrom(rootProject.files("config/detekt/detekt.yml"))
     }
 }
 

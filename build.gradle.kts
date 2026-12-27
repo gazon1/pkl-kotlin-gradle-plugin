@@ -1,5 +1,6 @@
 import com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask
 import dev.detekt.gradle.Detekt
+import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
 plugins {
     alias(libs.plugins.kotlin) apply false
@@ -22,7 +23,7 @@ subprojects {
         )
     }
 
-    ktlint {
+    extensions.configure<KtlintExtension> {
         debug.set(false)
         verbose.set(true)
         android.set(false)
@@ -30,13 +31,12 @@ subprojects {
         ignoreFailures.set(false)
         enableExperimentalRules.set(true)
         filter {
-            exclude("**/generated/**")
-            include("**/kotlin/**")
+            exclude { it.file.invariantSeparatorsPath.contains("/build/generated/") }
         }
     }
 
     detekt {
-        config.setFrom(rootProject.files("config/detekt/detekt.yml"))
+        config.setFrom(rootProject.files("plugin-build/config/detekt/detekt.yml"))
     }
 }
 

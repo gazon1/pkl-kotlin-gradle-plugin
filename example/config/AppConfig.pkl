@@ -1,0 +1,3 @@
+module example.AppConfig
+
+greeting: String = "Hello from Pkl"

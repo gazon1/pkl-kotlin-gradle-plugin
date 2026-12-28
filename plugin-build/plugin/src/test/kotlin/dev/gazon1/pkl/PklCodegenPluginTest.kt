@@ -43,7 +43,11 @@ class PklCodegenPluginTest {
         assertEquals(SUCCESS, result.task(":compileKotlinJvm")?.outcome)
         assertTrue(project.types.isFile)
         assertTrue(project.values.isFile)
-        val generatedKotlin = project.output.walkTopDown().filter { it.isFile && it.extension == "kt" }.toList()
+        val generatedKotlin =
+            project.output
+                .walkTopDown()
+                .filter { it.isFile && it.extension == "kt" }
+                .toList()
         assertTrue(generatedKotlin.isNotEmpty(), "The official Pkl generator must produce Kotlin sources")
         assertTrue(generatedKotlin.any { it.name == "AppConfig.kt" })
         assertTrue(generatedKotlin.any { it.name == "Details.kt" })

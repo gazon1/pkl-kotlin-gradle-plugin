@@ -6,11 +6,12 @@ import java.io.File
 internal object PklKotlinVisibility {
     private val typeDeclaration =
         Regex(
-            "(?m)^(\\h*)((?:(?:data|enum|sealed|abstract|open|annotation|value)\\h+)*)(class|object|interface|typealias)\\b",
+            """(?m)^(\h*)((?:(?:data|enum|sealed|abstract|open|annotation|value)\h+)*)(class|object|interface|typealias)\b""",
         )
 
     fun makeApiVisibilityExplicit(output: File) {
-        output.walkTopDown()
+        output
+            .walkTopDown()
             .filter { it.isFile && it.extension == "kt" }
             .forEach { file ->
                 val source = file.readText()

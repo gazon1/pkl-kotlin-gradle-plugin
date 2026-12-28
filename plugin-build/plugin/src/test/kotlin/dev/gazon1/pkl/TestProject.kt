@@ -11,6 +11,7 @@ internal class TestProject(
     private val kmp: Boolean = true,
     private val specs: Boolean = true,
     jvmTarget: Boolean = true,
+    strictExplicitApi: Boolean = false,
 ) {
     val output = dir.resolve("build/generated/pkl/appConfig")
     val bundle = dir.resolve("build/pkl-bundles/AppConfig")
@@ -37,7 +38,7 @@ internal class TestProject(
             }
 
             repositories { mavenCentral() }
-            ${if (kmp && jvmTarget) "kotlin { jvm() }" else ""}
+            ${if (kmp && jvmTarget) "kotlin { jvm(); ${if (strictExplicitApi) "explicitApi()" else ""} }" else ""}
             """.trimIndent() + "\n",
         )
         if (specs) {

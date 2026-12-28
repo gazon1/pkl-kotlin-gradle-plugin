@@ -21,9 +21,16 @@ trap 'rm -rf "$temp"' EXIT
 mkdir -p "$temp/consumer"
 cp "$repo/samples/jitpack-consumer/"*.gradle.kts "$temp/consumer/"
 cp -R "$repo/samples/jitpack-consumer/config" "$repo/samples/jitpack-consumer/src" "$temp/consumer/"
+cp "$repo/gradlew" "$temp/consumer/gradlew"
+mkdir -p "$temp/consumer/gradle/wrapper"
+cp "$repo/gradle/wrapper/gradle-wrapper.jar" "$temp/consumer/gradle/wrapper/"
+sed 's/gradle-9\.9\.4-bin/gradle-9.8.1-bin/' \
+    "$repo/gradle/wrapper/gradle-wrapper.properties" \
+    > "$temp/consumer/gradle/wrapper/gradle-wrapper.properties"
+chmod +x "$temp/consumer/gradlew"
 
 run_consumer() {
-    "$repo/gradlew" --project-dir "$temp/consumer" --gradle-user-home "$temp/gradle" \
+    "$temp/consumer/gradlew" --project-dir "$temp/consumer" --gradle-user-home "$temp/gradle" \
         --no-daemon --build-cache --configuration-cache --console=plain \
         -Dorg.gradle.internal.http.connectionTimeout=300000 \
         -Dorg.gradle.internal.http.socketTimeout=300000 \

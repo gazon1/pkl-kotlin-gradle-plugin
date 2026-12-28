@@ -12,6 +12,13 @@ with same-filesystem renames. The stable layout contains `types/kotlin`,
 `generate<Name>` is the public entry point. Kotlin source roots carry the
 publication task dependency.
 
+Pkl's Kotlin generator currently emits public model types without explicit
+visibility modifiers and does not expose a visibility setting. The plugin adds
+`public` to those generated top-level type declarations before validating and
+publishing the bundle. This preserves their existing public API and lets
+consumers compile generated models with Kotlin `explicitApi()` enabled. The
+value renderer already emits explicit visibility for its API declarations.
+
 The guard acquires an exclusive OS file lock in the project directory before
 bundle generation, cache restoration, or compilation consumes generated sources.
 Gradle holds the lease through build completion, including work after the

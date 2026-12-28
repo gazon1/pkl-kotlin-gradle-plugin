@@ -1,8 +1,35 @@
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
 plugins {
-    java
-    id("com.ncorti.kotlin.gradle.template.plugin")
+    alias(libs.plugins.kotlin)
+    id("dev.gazon1.pkl-kmp")
 }
 
-templateExampleConfig {
-    message.set("Just trying this gradle plugin...")
+kotlin {
+    jvm()
+}
+
+pklCodegens {
+    register("AppConfig") {
+        modules.set(layout.projectDirectory.dir("config"))
+        sourceSets.add("commonMain")
+    }
+}
+
+val checkPklToolsIsolation =
+    tasks.register("checkPklToolsIsolation") {
+        val modules =
+            configurations.named("jvmRuntimeClasspath").get().incoming.artifacts.resolvedArtifacts.map { artifacts ->
+                artifacts
+                    .mapNotNull { (it.id.componentIdentifier as? ModuleComponentIdentifier)?.group }
+                    .toSortedSet()
+            }
+        inputs.property("runtimeGroups", modules)
+        doLast {
+            check("org.pkl-lang" !in modules.get())
+        }
+    }
+
+tasks.named("check") {
+    dependsOn("compileKotlinJvm", checkPklToolsIsolation)
 }

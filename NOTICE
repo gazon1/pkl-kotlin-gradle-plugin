@@ -1,0 +1,9 @@
+Pkl Kotlin Multiplatform Gradle plugin
+
+The Pkl implementation and real-tool tests are based on the Pkl build logic
+from SingularityApp (gazon1/sing), licensed under the Apache License 2.0.
+Source revision: 9304dc03dace8253de90a623b989bd0bcabc3341.
+Copyright 2026 The Singularity Todo Authors
+
+The composite build template is based on cortinico/kotlin-gradle-plugin-template.
+Its original MIT notice is in plugin-build/licenses/template-MIT.txt.

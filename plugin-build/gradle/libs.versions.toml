@@ -1,0 +1,22 @@
+[versions]
+detekt = "2.0.0-alpha.8"
+kotlin = "2.5.0"
+ktlintGradle = "15.0.1"
+serialization = "1.13.0"
+pkl = "0.33.1"
+junit = "5.12.2"
+junitPlatform = "1.12.2"
+
+[plugins]
+detekt = { id = "dev.detekt", version.ref = "detekt" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
+
+[libraries]
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+pkl-tools = { module = "org.pkl-lang:pkl-tools", version.ref = "pkl" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junitPlatform" }

@@ -76,6 +76,28 @@ class PklCodegenPluginTest {
     }
 
     @Test
+    fun `the guard recognizes source sets added after it is realized`() {
+        TestProject.compilerReady
+        val project = TestProject(dir, kmpFirst = true, jvmTarget = false)
+        project.append(
+            """
+            pklCodegens.named("AppConfig") { sourceSets.set(setOf("jvmMain")) }
+            tasks.getByName("guardPklOutputs")
+            kotlin { jvm() }
+            """,
+        )
+        project.write("src/jvmMain/kotlin/Settings.kt", "fun settings() = example.config.AppConfigValues.config")
+
+        val result = project.build("compileKotlinJvm", "--configuration-cache")
+        assertEquals(SUCCESS, result.task(":generateAppConfig")?.outcome)
+        assertEquals(SUCCESS, result.task(":compileKotlinJvm")?.outcome)
+
+        val repeat = project.build("compileKotlinJvm", "--configuration-cache")
+        assertContains(repeat.output, "Configuration cache entry reused.")
+        assertEquals(UP_TO_DATE, repeat.task(":generateAppConfig")?.outcome)
+    }
+
+    @Test
     fun `a custom root module and class compile and run under a different configuration name`() {
         TestProject.compilerReady
         val project = TestProject(dir)

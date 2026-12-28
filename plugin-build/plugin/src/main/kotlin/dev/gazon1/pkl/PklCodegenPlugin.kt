@@ -77,6 +77,13 @@ class PklCodegenPlugin
             project.tasks.withType(Delete::class.java).configureEach { task ->
                 if (task.name == "clean") task.dependsOn(guard)
             }
+            project.pluginManager.withPlugin(KMP_ID) {
+                val kotlin = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
+                kotlin.sourceSets.configureEach { sourceSet ->
+                    val name = sourceSet.name
+                    guard.configure { it.availableSourceSets.add(name) }
+                }
+            }
             return guard
         }
 
@@ -133,8 +140,6 @@ class PklCodegenPlugin
                 }
             }
             project.pluginManager.withPlugin(KMP_ID) {
-                val kotlin = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
-                guard.configure { it.availableSourceSets.set(kotlin.sourceSets.names) }
                 registerSources(project, spec, publish)
             }
         }

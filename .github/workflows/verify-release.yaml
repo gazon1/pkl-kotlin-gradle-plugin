@@ -1,0 +1,85 @@
+name: Verify a published JitPack release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Immutable release tag to verify (vX.Y.Z)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Validate release tag
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$RELEASE_TAG" | grep -Eq '^v[0-9]+[.][0-9]+[.][0-9]+; then
+            echo "::error::'$RELEASE_TAG' is not a stable release tag (vX.Y.Z)"
+            exit 1
+          fi
+      - name: Check out the immutable release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Ensure Android SDK platform 36 is installed
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [ -z "$sdk_root" ]; then
+            echo "::error::ANDROID_SDK_ROOT and ANDROID_HOME are unset"
+            exit 1
+          fi
+          if [ ! -d "$sdk_root/platforms/android-36" ]; then
+            yes | sdkmanager --licenses >/dev/null || true
+            sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          fi
+      - name: Verify the release from a clean JitPack consumer
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          GRADLE_OPTS: -Dorg.gradle.internal.http.socketTimeout=300000 -Dorg.gradle.internal.http.connectionTimeout=300000
+        run: scripts/test-jitpack-consumer.sh "$RELEASE_TAG"
+; then
+            echo "::error::'$RELEASE_TAG' is not a stable release tag (vX.Y.Z)"
+            exit 1
+          fi
+      - name: Check out the immutable release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Ensure Android SDK platform 36 is installed
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [ -z "$sdk_root" ]; then
+            echo "::error::ANDROID_SDK_ROOT and ANDROID_HOME are unset"
+            exit 1
+          fi
+          if [ ! -d "$sdk_root/platforms/android-36" ]; then
+            yes | sdkmanager --licenses >/dev/null || true
+            sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          fi
+      - name: Verify the release from a clean JitPack consumer
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          GRADLE_OPTS: -Dorg.gradle.internal.http.socketTimeout=300000 -Dorg.gradle.internal.http.connectionTimeout=300000
+        run: scripts/test-jitpack-consumer.sh "$RELEASE_TAG"

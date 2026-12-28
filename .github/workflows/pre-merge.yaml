@@ -22,3 +22,84 @@ jobs:
       - run: ./gradlew preMerge
       - run: ./gradlew :example:compileKotlinJvm --configuration-cache
       - run: ./gradlew :example:compileKotlinJvm --configuration-cache
+
+  commitlint:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Lint pull request title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | npx commitlint
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: gradle
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    concurrency:
+      group: semantic-release-main
+      cancel-in-progress: false
+    steps:
+      - name: Check out the repository with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Install release tooling
+        run: npm ci
+      - name: Create a semantic release when Conventional Commits require one
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run release
+      - name: Detect a release created at this revision
+        id: release
+        run: |
+          set -euo pipefail
+          git fetch --tags --force origin
+          tag="$(git tag --points-at HEAD 'v[0-9]*' | sort -V | tail -n 1)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -z "$tag" ]; then
+            echo "No release was created for this revision."
+          else
+            echo "Created release $tag."
+          fi
+      - name: Set up JDK 21 for JitPack consumer verification
+        if: steps.release.outputs.tag != ''
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Gradle
+        if: steps.release.outputs.tag != ''
+        uses: gradle/actions/setup-gradle@v6
+      - name: Ensure Android SDK platform 36 is installed
+        if: steps.release.outputs.tag != ''
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [ -z "$sdk_root" ]; then
+            echo "::error::ANDROID_SDK_ROOT and ANDROID_HOME are unset"
+            exit 1
+          fi
+          if [ ! -d "$sdk_root/platforms/android-36" ]; then
+            yes | sdkmanager --licenses >/dev/null || true
+            sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          fi
+      - name: Verify the release from a clean JitPack consumer
+        if: steps.release.outputs.tag != ''
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          GRADLE_OPTS: -Dorg.gradle.internal.http.socketTimeout=300000 -Dorg.gradle.internal.http.connectionTimeout=300000
+        run: scripts/test-jitpack-consumer.sh "$RELEASE_TAG"

@@ -17,7 +17,7 @@ class PklCodegenPluginTest {
     lateinit var dir: File
 
     @Test
-    fun `official generated Kotlin compiles with strict explicit API in the consumer`() {
+    fun `official generated Kotlin exposes the strict explicit API visibility limitation`() {
         TestProject.compilerReady
         val project = TestProject(dir, strictExplicitApi = true)
         project.write(
@@ -38,9 +38,9 @@ class PklCodegenPluginTest {
             """.trimIndent(),
         )
 
-        val result = project.build("compileKotlinJvm")
+        val result = project.runner("compileKotlinJvm").buildAndFail()
         assertEquals(SUCCESS, result.task(":generateAppConfig")?.outcome)
-        assertEquals(SUCCESS, result.task(":compileKotlinJvm")?.outcome)
+        assertContains(result.output, "NO_EXPLICIT_VISIBILITY_IN_API_MODE")
         assertTrue(project.types.isFile)
         assertTrue(project.values.isFile)
         val generatedKotlin =

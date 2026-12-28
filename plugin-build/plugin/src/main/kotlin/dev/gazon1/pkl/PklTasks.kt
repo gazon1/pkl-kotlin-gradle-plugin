@@ -105,7 +105,6 @@ internal fun generateTypes(
 ) {
     val result = cli.codegen(evaluation.modules, evaluation.modulesDir, types, evaluation.values)
     requireSuccess(result, evaluation, "Pkl Kotlin generation failed")
-    PklKotlinVisibility.makeApiVisibilityExplicit(types)
     // Generated Java mapper resources contain a timestamp.
     PklFiles.RealOperations.remove(types.resolve("resources"))
     PklPolicy.verifyGeneratedOutput(evaluation.modules, types)

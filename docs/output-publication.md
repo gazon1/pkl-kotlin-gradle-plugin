@@ -12,12 +12,13 @@ with same-filesystem renames. The stable layout contains `types/kotlin`,
 `generate<Name>` is the public entry point. Kotlin source roots carry the
 publication task dependency.
 
-Pkl's Kotlin generator currently emits public model types without explicit
-visibility modifiers and does not expose a visibility setting. The plugin adds
-`public` to those generated top-level type declarations before validating and
-publishing the bundle. This preserves their existing public API and lets
-consumers compile generated models with Kotlin `explicitApi()` enabled. The
-value renderer already emits explicit visibility for its API declarations.
+The pinned Pkl Kotlin generator (0.33.1) emits model types with Kotlin's
+default public visibility, but omits the explicit `public` modifier. Its public
+configuration has no visibility option. A consumer with strict Kotlin
+`explicitApi()` therefore fails while compiling generated model types. The
+current plugin does not have a supported way to request explicit visibility;
+the limitation and the inspected Pkl APIs are recorded in
+[the generator visibility report](pkl-generator-explicit-api.md).
 
 The guard acquires an exclusive OS file lock in the project directory before
 bundle generation, cache restoration, or compilation consumes generated sources.

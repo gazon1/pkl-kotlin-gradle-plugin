@@ -1,10 +1,12 @@
 # JitPack releases
 
 The plugin build and its real-tool TestKit suite use Gradle 9.9.4 and KGP 2.5.0
-with JDK 21 on Linux. The clean external Android/JVM consumer uses the template
-pins Gradle 9.8.1, KGP 2.5.0, AGP 9.4.1, JDK 21 and Android SDK 36. CI runs the
-TestKit suite and standalone JVM example; published-release verification also
-runs the external consumer against the immutable release coordinate.
+with JDK 21 on Linux. The clean external Android/JVM consumer is pinned to
+Gradle 9.8.1, KGP 2.5.0, AGP 9.4.1, JDK 21 and Android SDK 36. It enables strict
+`explicitApi()` and currently reproduces the Pkl 0.33.1 generated-visibility
+failure documented in [the generator visibility report](pkl-generator-explicit-api.md).
+The existing release workflow runs this consumer against a release coordinate;
+no strict-explicit-API-compatible release has been verified.
 
 ## Resolve an immutable version
 

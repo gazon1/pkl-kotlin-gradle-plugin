@@ -1,8 +1,12 @@
 # JitPack releases
 
-The initial verification matrix is Gradle 9.9.4 and KGP 2.5.0 with JDK 21 on
-Linux. CI runs the real KMP TestKit suite and the standalone JVM example.
-Compatibility claims cover the combinations exercised by CI.
+The plugin build and its real-tool TestKit suite use Gradle 9.9.4 and KGP 2.5.0
+with JDK 21 on Linux. The clean external Android/JVM consumer is pinned to
+Gradle 9.8.1, KGP 2.5.0, AGP 9.4.1, JDK 21 and Android SDK 36. It enables strict
+`explicitApi()` and currently reproduces the Pkl 0.33.1 generated-visibility
+failure documented in [the generator visibility report](pkl-generator-explicit-api.md).
+The existing release workflow runs this consumer against a release coordinate;
+no strict-explicit-API-compatible release has been verified.
 
 ## Resolve an immutable version
 
@@ -46,8 +50,9 @@ The build log is at
 ## Verify the Android and JVM consumer
 
 Use JDK 21 and an Android SDK with `platforms;android-36` and `build-tools;36.0.0`
-installed. The fixture uses Android Gradle Plugin 9.5.3. Set `JAVA_HOME` to the
-JDK directory and `ANDROID_HOME` to the SDK directory.
+installed. The script creates a temporary Gradle 9.8.1 wrapper for the fixture,
+which uses KGP 2.5.0 and Android Gradle Plugin 9.4.1. Set `JAVA_HOME` to the JDK
+directory and `ANDROID_HOME` to the SDK directory.
 
 ```sh
 ./scripts/test-jitpack-consumer.sh <immutable-tag-or-full-commit-sha>

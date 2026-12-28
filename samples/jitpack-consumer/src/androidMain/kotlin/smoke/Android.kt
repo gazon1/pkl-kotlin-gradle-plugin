@@ -1,3 +1,3 @@
 package smoke
 
-fun androidMessage(config: AppConfig = AppConfigValues.config): String = message(config)
+public fun androidMessage(config: AppConfig = AppConfigValues.config): String = message(config)

@@ -17,6 +17,44 @@ class PklCodegenPluginTest {
     lateinit var dir: File
 
     @Test
+    fun `official generated Kotlin exposes the strict explicit API visibility limitation`() {
+        TestProject.compilerReady
+        val project = TestProject(dir, strictExplicitApi = true)
+        project.write(
+            "src/jvmMain/kotlin/ExplicitApiConsumer.kt",
+            """
+            package fixture
+
+            import example.config.AppConfig
+            import example.config.AppConfigValues
+            import example.config.Details
+
+            public fun consumeGeneratedApi(): AppConfig = AppConfigValues.config
+
+            public fun consumeNestedGeneratedApi(): String =
+                consumeGeneratedApi().details.label
+
+            public fun constructGeneratedApi(): Details = Details(label = "explicit")
+            """.trimIndent(),
+        )
+
+        val result = project.runner("compileKotlinJvm").buildAndFail()
+        assertEquals(SUCCESS, result.task(":generateAppConfig")?.outcome)
+        assertContains(result.output, "NO_EXPLICIT_VISIBILITY_IN_API_MODE")
+        assertTrue(project.types.isFile)
+        assertTrue(project.values.isFile)
+        val generatedKotlin =
+            project.output
+                .walkTopDown()
+                .filter { it.isFile && it.extension == "kt" }
+                .toList()
+        assertTrue(generatedKotlin.isNotEmpty(), "The official Pkl generator must produce Kotlin sources")
+        assertTrue(generatedKotlin.any { it.name == "AppConfig.kt" })
+        assertTrue(generatedKotlin.any { it.name == "Details.kt" })
+        assertTrue(generatedKotlin.any { it.name == "AppConfigValues.kt" })
+    }
+
+    @Test
     fun `generate is the single entry point for publishing the complete bundle`() {
         val project = TestProject(dir)
         val result = project.build("generateAppConfig")

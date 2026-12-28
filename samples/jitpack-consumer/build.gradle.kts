@@ -4,11 +4,12 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     id("org.jetbrains.kotlin.multiplatform") version "2.5.0"
-    id("com.android.kotlin.multiplatform.library") version "9.5.3"
+    id("com.android.kotlin.multiplatform.library") version "9.4.1"
     id("dev.gazon1.pkl-kmp")
 }
 
 kotlin {
+    explicitApi()
     jvm()
     android {
         namespace = "smoke.consumer"

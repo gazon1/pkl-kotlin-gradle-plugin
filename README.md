@@ -143,7 +143,8 @@ variable you intend to allow. Leave secret variables out of `environment`.
 
 The standalone example and TestKit exercise generated Kotlin on JVM with
 **Gradle 9.9.4, Kotlin Gradle Plugin 2.5.0, JDK 21, and Linux**. The external
-JitPack consumer adds **Android Gradle Plugin 9.5.3 and Android SDK 36**. See the
+JitPack consumer uses **Gradle 9.8.1, Android Gradle Plugin 9.4.1, and Android
+SDK 36**. See the
 [external verification instructions](docs/releases.md#verify-the-android-and-jvm-consumer)
 and [output publication contract](docs/output-publication.md).
 
